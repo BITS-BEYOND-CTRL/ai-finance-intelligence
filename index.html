@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance <em>Intelligence</em> — Nilesh Bugalia</title><meta name="description" content="Expenses, SIPs, goals and smart affordability — your money, understood.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#070707;color:#fff}
+header{padding:56px 6vw 20px}h1{font-size:clamp(2.6rem,8vw,6rem);line-height:.9;margin:.1em 0;letter-spacing:-.04em}h1 em{color:#ff1e1e;font-style:normal}
+p{color:#aaa;max-width:680px;line-height:1.6}main{padding:20px 6vw 70px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#111;border:1px solid #262626;border-radius:20px;padding:24px}.card:hover{border-color:#ff1e1e}
+input,select,button{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#0b0b0b;color:#fff;margin:6px 0}
+button{background:#ff1e1e;border:0;font-weight:800;cursor:pointer}b.big{font-size:2.2rem}small{color:#888}li{margin:8px 0;color:#ccc}
+.bar{height:10px;background:#222;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#ff1e1e}
+</style></head><body><header><small>NILESH BUGALIA · BIKANER</small><h1>Finance <em>Intelligence</em></h1><p>Expenses, SIPs, goals and smart affordability — your money, understood.</p></header><main><section class="card"><h2>Monthly SIP</h2><b class="big" id="sipTotal">₹8,000</b><p>HDFC Defence ₹2,500 · SBI Midcap ₹1,500 · SBI Contra ₹1,500 · ABSL Flexi ₹2,500</p>
+<label>Years <input id="yrs" type="number" value="10" min="1" max="40"></label><label>Expected return % <input id="ret" type="number" value="12"></label>
+<button onclick="calc()">Predict future value</button><p id="fv"></p></section>
+<section class="card"><h2>Add expense</h2><input id="expName" placeholder="Food, travel, gym..."><input id="expAmt" type="number" placeholder="Amount ₹">
+<button onclick="addExp()">Add</button><ul id="expList"></ul><p>Total spent: <b id="expTotal">₹0</b></p></section>
+<section class="card"><h2>Can I afford it?</h2><input id="price" type="number" placeholder="Price ₹"><input id="income" type="number" placeholder="Monthly income ₹">
+<button onclick="afford()">Check</button><p id="affordOut"></p></section></main>
+<script>const $=id=>document.getElementById(id);let exps=JSON.parse(localStorage.getItem('fin-exp')||'[]');
+function render(){$('expList').innerHTML=exps.slice(-8).map(e=>`<li>${e.n} — ₹${e.a}</li>`).join('');$('expTotal').textContent='₹'+exps.reduce((s,e)=>s+e.a,0).toLocaleString('en-IN')}
+function addExp(){const n=$('expName').value.trim(),a=+ $('expAmt').value;if(!n||!(a>0))return;exps.push({n,a});localStorage.setItem('fin-exp',JSON.stringify(exps));render()}
+function calc(){const p=8000,y=+$('yrs').value,r=+$('ret').value/1200,n=y*12,fv=p*((Math.pow(1+r,n)-1)/r)*(1+r);$('fv').innerHTML=`Invested ₹${(p*n).toLocaleString('en-IN')} → predicted <b>₹${Math.round(fv).toLocaleString('en-IN')}</b>`}
+function afford(){const p=+$('price').value,i=+$('income').value;if(!p||!i)return;const m=p/i;$('affordOut').textContent=m<0.3?'Yes — comfortably under 30% of monthly income.':m<1?'Possible, but it eats a big chunk of the month.':'Wait — that is more than a month of income.'}render();calc();</script></body></html>
