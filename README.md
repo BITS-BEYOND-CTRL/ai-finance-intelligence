@@ -1,5 +1,7 @@
 # Finance <em>Intelligence</em>
 
+> 🌐 **Live website:** [https://bits-beyond-ctrl.github.io/ai-finance-intelligence/](https://bits-beyond-ctrl.github.io/ai-finance-intelligence/) — quick look, no install needed.
+
 Expenses, SIPs, goals and smart affordability — your money, understood.
 
 Built by **Nilesh Bugalia**. Private by design: data stays in your browser (localStorage), no account, no tracking.
